@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Método Sport — Análisis de Cuotas · Juan Enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:    #8B0000;
+  --red-g:  #C00000;
+  --gold:   #D4AF37;
+  --gold-l: #F0D060;
+  --bg:     #0A0805;
+  --bg2:    #100E0A;
+  --bg3:    #1A1610;
+  --ink:    #F5F0E8;
+  --ink2:   #C8C0A8;
+  --ink3:   #7A7060;
+  --paper:  #1C1810;
+  --fw:     1160px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:'Crimson Text',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* NOISE TEXTURE */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.025}
+
+/* ══════════ MASTHEAD ══════════ */
+.masthead {
+  border-bottom: 3px double rgba(212,175,55,.4);
+  padding: 1.5rem 1.25rem .75rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(139,0,0,.18) 0%, transparent 70%), var(--bg);
+  position: relative;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--fw);
+  margin: 0 auto 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.masthead-top span {color:var(--gold);font-weight:700}
+.masthead-edition {
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(139,0,0,.12);border:1px solid rgba(139,0,0,.3);
+  padding:.25rem .75rem;font-family:'DM Sans',sans-serif;
+  font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);
+  margin-bottom:.85rem;
+}
+.edition-dot{width:5px;height:5px;background:var(--red);border-radius:50%;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.masthead-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  color: var(--ink);
+  line-height: .9;
+  letter-spacing: .02em;
+  text-shadow: 0 0 60px rgba(139,0,0,.3);
+}
+.masthead-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(.85rem, 2vw, 1.1rem);
+  color: var(--gold);
+  letter-spacing: .12em;
+  margin-top: .5rem;
+}
+.masthead-rule {
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent);
+  max-width: var(--fw);
+  margin: .75rem auto 0;
+}
+.masthead-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--fw);
+  margin: .5rem auto 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* ══════════ TICKER ══════════ */
+.ticker {
+  background: var(--red);
+  overflow: hidden;
+  padding: .42rem 0;
+  white-space: nowrap;
+}
+.ticker-track {display:inline-flex;animation:tickMove 35s linear infinite}
+.ticker-item {padding:0 2rem;font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.ticker-sep {color:rgba(255,255,255,.35);margin:0 .25rem}
+@keyframes tickMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════ LAYOUT ══════════ */
+.wrap {max-width: var(--fw); margin: 0 auto; padding: 0 1.25rem}
+
+/* ══════════ SECTION HEADERS ══════════ */
+.section-head {
+  border-top: 3px solid var(--ink2);
+  border-bottom: 1px solid rgba(212,175,55,.2);
+  padding: .4rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.section-num {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .6rem;
+  color: var(--ink3);
+  letter-spacing: .1em;
+}
+
+/* ══════════ LEAD STORY ══════════ */
+.lead {
+  padding: 3rem 1.25rem 2rem;
+  background: var(--bg);
+}
+.lead-inner {
+  max-width: var(--fw);
+  margin: 0 auto;
+}
+.lead-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .75rem;
+}
+.lead-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.03;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.lead-headline em {color: var(--gold); font-style: italic}
+.lead-deck {
+  font-family: 'Crimson Text', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink2);
+  line-height: 1.65;
+  max-width: 780px;
+  border-left: 3px solid var(--red);
+  padding-left: 1.25rem;
+  margin-bottom: 2rem;
+}
+.byline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 2rem;
+}
+.byline span {color: var(--gold)}
+
+/* ══════════ COLUMNS LAYOUT ══════════ */
+.cols-3 { columns: 3; column-gap: 2.5rem; }
+.cols-2 { columns: 2; column-gap: 2.5rem; }
+@media(max-width:900px){ .cols-3 { columns: 2; } }
+@media(max-width:600px){ .cols-3, .cols-2 { columns: 1; } }
+
+/* ══════════ BODY TEXT ══════════ */
+.body-copy {
+  font-family: 'Crimson Text', serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ink2);
+  break-inside: avoid;
+}
+.body-copy p { margin-bottom: 1rem; }
+.body-copy p:first-child::first-letter {
+  float: left;
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 4.5rem;
+  line-height: .78;
+  margin-right: .15rem;
+  margin-top: .1rem;
+  color: var(--red);
+}
+.body-copy strong {color: var(--ink); font-weight: 600}
+.body-copy em {color: var(--gold-l); font-style: italic}
+
+/* ══════════ RULE ORNAMENT ══════════ */
+.rule-ornament {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1.75rem 0;
+}
+.rule-ornament::before, .rule-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(212,175,55,.25);
+}
+.rule-ornament span {
+  font-family: 'Playfair Display', serif;
+  font-size: .85rem;
+  color: var(--gold);
+  letter-spacing: .15em;
+}
+
+/* ══════════ SECTION PADDING ══════════ */
+.section { padding: 3rem 1.25rem; }
+.section-alt { background: var(--bg2); }
+.section-alt2 { background: var(--bg3); }
+
+/* ══════════ CARDS — SPORT ══════════ */
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+@media(max-width:900px){ .sport-grid { grid-template-columns: 1fr; } }
+.sport-col {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid rgba(212,175,55,.12);
+}
+.sport-col:last-child { border-right: none; }
+.sport-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.sport-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: .08em;
+  color: var(--ink);
+  margin-bottom: .5rem;
+}
+.sport-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+.sport-rule { width: 36px; height: 2px; background: var(--red); margin-bottom: 1.25rem; }
+
+/* ══════════ PULLQUOTE ══════════ */
+.pullquote {
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid rgba(139,0,0,.3);
+  padding: 1.5rem 0;
+  margin: 2rem 0;
+  break-inside: avoid;
+}
+.pullquote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.pullquote cite {
+  display: block;
+  margin-top: .75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-style: normal;
+}
+
+/* ══════════ APUESTAS TABLE ══════════ */
+.bet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  margin: 1.5rem 0;
+}
+.bet-table th {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 2px solid rgba(212,175,55,.3);
+  padding: .6rem .75rem;
+  text-align: left;
+}
+.bet-table td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  color: var(--ink2);
+  vertical-align: top;
+}
+.bet-table tr:hover td { background: rgba(139,0,0,.06); }
+.bet-table .tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tag-green { background: rgba(0,150,80,.18); color: #4dbb8a; border: 1px solid rgba(0,150,80,.25); }
+.tag-red   { background: rgba(139,0,0,.2); color: #e05555; border: 1px solid rgba(139,0,0,.3); }
+.tag-gold  { background: rgba(212,175,55,.12); color: var(--gold); border: 1px solid rgba(212,175,55,.25); }
+.tag-blue  { background: rgba(38,169,224,.12); color: #5bc4f0; border: 1px solid rgba(38,169,224,.25); }
+
+/* ══════════ FORMULA BOX ══════════ */
+.formula-box {
+  background: rgba(139,0,0,.1);
+  border: 1px solid rgba(139,0,0,.35);
+  border-left: 4px solid var(--red);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  break-inside: avoid;
+}
+.formula-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .6rem;
+}
+.formula-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.formula-sub {
+  margin-top: .5rem;
+  font-family: 'Crimson Text', serif;
+  font-size: .92rem;
+  color: var(--ink3);
+  font-style: italic;
+}
+
+/* ══════════ GOLD BOX ══════════ */
+.gold-box {
+  background: rgba(212,175,55,.07);
+  border: 1px solid rgba(212,175,55,.3);
+  border-top: 3px solid var(--gold);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  break-inside: avoid;
+}
+.gold-box-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: .1em;
+  color: var(--gold);
+  margin-bottom: .75rem;
+}
+.gold-box-body {
+  font-family: 'Crimson Text', serif;
+  font-size: .98rem;
+  line-height: 1.75;
+  color: var(--ink2);
+}
+.gold-box-body li { margin-left: 1.25rem; margin-bottom: .4rem; }
+
+/* ══════════ EXAMPLE MATCH ══════════ */
+.match-card {
+  background: var(--bg3);
+  border: 1px solid rgba(212,175,55,.15);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+  break-inside: avoid;
+}
+.match-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--gold), transparent);
+}
+.match-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: .75rem;
+}
+.match-teams {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: .08em;
+  color: var(--ink);
+  margin-bottom: .5rem;
+}
+.match-vs { color: var(--red); margin: 0 .5rem; }
+.match-odds {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin: .75rem 0;
+}
+.odd {
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: .45rem .9rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--ink2);
+}
+.odd span { color: var(--gold); font-size: .85rem; }
+.odd.selected {
+  background: rgba(139,0,0,.2);
+  border-color: rgba(139,0,0,.5);
+  color: var(--ink);
+}
+.odd.selected span { color: #e05555; }
+.match-verdict {
+  font-family: 'Crimson Text', serif;
+  font-size: .95rem;
+  font-style: italic;
+  color: var(--ink3);
+  margin-top: .75rem;
+  line-height: 1.6;
+}
+
+/* ══════════ DECISION STEPS ══════════ */
+.steps-list { counter-reset: step; list-style: none; }
+.steps-list li {
+  counter-increment: step;
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-start;
+}
+.steps-list li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba(139,0,0,.35);
+  flex-shrink: 0;
+  min-width: 2.2rem;
+}
+.step-body {}
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: .35rem;
+}
+.step-text {
+  font-family: 'Crimson Text', serif;
+  font-size: .98rem;
+  line-height: 1.75;
+  color: var(--ink2);
+}
+
+/* ══════════ INFOGRAPHIC ROW ══════════ */
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid rgba(212,175,55,.15);
+}
+@media(max-width:700px){ .info-row { grid-template-columns: repeat(2,1fr); } }
+.info-cell {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  border-right: 1px solid rgba(212,175,55,.1);
+}
+.info-cell:last-child { border-right: none; }
+.info-cell:nth-child(3) { border-right: 1px solid rgba(212,175,55,.1); }
+@media(max-width:700px){ .info-cell:nth-child(2n) { border-right: none; } .info-cell:nth-child(2) { border-right: none; } }
+.info-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.info-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* ══════════ CTA FINAL ══════════ */
+.cta-section {
+  padding: 5rem 1.25rem;
+  background: radial-gradient(ellipse at 50% 100%, rgba(139,0,0,.25) 0%, transparent 70%), var(--bg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 38px,
+    rgba(212,175,55,.03) 38px,
+    rgba(212,175,55,.03) 39px
+  );
+}
+.cta-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+.cta-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+.cta-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.cta-headline em { color: var(--gold); font-style: italic; }
+.cta-body {
+  font-family: 'Crimson Text', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink2);
+  line-height: 1.75;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+.btn-cta-main {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 1.1rem 3rem;
+  background: linear-gradient(90deg, var(--red), var(--red-g), var(--red));
+  background-size: 200% 100%;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all .3s;
+  box-shadow: 0 8px 40px rgba(139,0,0,.45);
+}
+.btn-cta-main:hover {
+  background-position: -100% 0;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 60px rgba(192,0,0,.65);
+  color: #fff;
+}
+.btn-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 1.1rem 2.5rem;
+  background: transparent;
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212,175,55,.4);
+  cursor: pointer;
+  transition: all .3s;
+  margin-top: 1rem;
+}
+.btn-cta-secondary:hover {
+  background: rgba(212,175,55,.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.cta-footnote {
+  margin-top: 1.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  color: var(--ink3);
+  letter-spacing: .08em;
+}
+.cta-footnote span { color: var(--gold) }
+
+/* ══════════ TELEGRAM FLOAT ══════════ */
+.tg-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #179CDE;
+  color: #fff;
+  padding: .85rem 1.5rem .85rem 1rem;
+  border-radius: 0;
+  box-shadow: 0 8px 40px rgba(23,156,222,.45);
+  cursor: pointer;
+  transition: all .35s;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  animation: floatIn .6s .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes floatIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.tg-float:hover {
+  background: #1182bb;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 60px rgba(23,156,222,.65);
+  color: #fff;
+}
+.tg-float svg { flex-shrink: 0; }
+.tg-float-text { line-height: 1.2; }
+.tg-float-text small {
+  display: block;
+  font-size: .55rem;
+  font-weight: 500;
+  opacity: .8;
+  letter-spacing: .08em;
+  text-transform: none;
+  margin-top: .1rem;
+}
+.tg-ping {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: #ff3b3b;
+  border-radius: 50%;
+  animation: ping 1.5s ease infinite;
+}
+@keyframes ping {
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.5);opacity:.5}
+}
+
+/* ══════════ FOOTER ══════════ */
+.footer {
+  padding: 2rem 1.25rem;
+  border-top: 3px double rgba(212,175,55,.25);
+  text-align: center;
+}
+.footer-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1.8rem;
+  color: var(--ink3);
+  margin-bottom: .5rem;
+}
+.footer-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .6rem;
+  color: var(--ink3);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ══════════ ANIMATED REVEAL ══════════ */
+.reveal { opacity:0; transform:translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.on { opacity:1; transform:translateY(0); }
+
+/* ══════════ DIVIDER ORNAMENTAL ══════════ */
+.divider {
+  text-align: center;
+  padding: 1rem 0;
+  color: var(--gold);
+  font-size: 1rem;
+  opacity: .4;
+  letter-spacing: .5em;
+}
+
+/* ══════════ SIDEBAR (used inside flex layouts) ══════════ */
+.two-col { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start; }
+@media(max-width:900px){ .two-col { grid-template-columns: 1fr; } }
+.sidebar-box {
+  background: var(--bg3);
+  border: 1px solid rgba(212,175,55,.15);
+  border-top: 3px solid var(--gold);
+  padding: 1.5rem;
+}
+.sidebar-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .1em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid rgba(212,175,55,.2);
+}
+.sidebar-item {
+  padding: .75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  font-family: 'Crimson Text', serif;
+  font-size: .95rem;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+.sidebar-item:last-child { border-bottom: none; }
+.sidebar-item strong { color: var(--ink); font-size: 1rem; display: block; margin-bottom: .2rem; }
+.si-tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .25rem;
+}
+
+/* ══════════ WARNING BOX ══════════ */
+.warning-box {
+  background: rgba(212,175,55,.06);
+  border: 1px solid rgba(212,175,55,.2);
+  border-left: 4px solid var(--gold);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  break-inside: avoid;
+}
+.warning-box p {
+  font-family: 'Crimson Text', serif;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--ink3);
+  font-style: italic;
+}
+.warning-box p strong { color: var(--gold); font-style: normal; }
+
+@media(max-width:600px){
+  .sport-col { border-right: none; border-bottom: 1px solid rgba(212,175,55,.12); }
+  .sport-col:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ MASTHEAD ══════════ -->
+<header class="masthead">
+  <div class="masthead-top wrap">
+    <span>Juan Enterprises · Canal Privado</span>
+    <span><span>Domingo, 25 de Mayo · 2025</span></span>
+    <span>Vol. II · Ed. Sport</span>
+  </div>
+  <div class="masthead-edition">
+    <span class="edition-dot"></span>
+    Edición Especial — Análisis Deportivo
+  </div>
+  <div class="masthead-name">El Método Sport</div>
+  <div class="masthead-sub">Análisis de Cuotas · Fútbol · Tenis · Baloncesto</div>
+  <div class="masthead-rule"></div>
+  <div class="masthead-bottom wrap">
+    <span>Sistema de análisis aplicado a apuestas deportivas</span>
+    <span>Disciplina · Lectura · Criterio</span>
+    <span>+24.000 miembros activos</span>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">⚽ Las cuotas hablan — aprende a leerlas<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎾 El análisis no es emoción — es método<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏀 Gestión de capital ante todo<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">📊 Valor esperado positivo es la clave<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚽ Fútbol · Tenis · Baloncesto · En vivo cada semana<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎯 El Método Sport — Canal Privado Juan Enterprises<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚽ Las cuotas hablan — aprende a leerlas<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎾 El análisis no es emoción — es método<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏀 Gestión de capital ante todo<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">📊 Valor esperado positivo es la clave<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚽ Fútbol · Tenis · Baloncesto · En vivo cada semana<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎯 El Método Sport — Canal Privado Juan Enterprises<span class="ticker-sep">·</span></span>
+  </div>
+</div>
+
+<!-- ══════════ LEAD STORY ══════════ -->
+<div class="lead">
+  <div class="lead-inner reveal">
+    <div class="lead-kicker">Historia de portada · El Método Sport</div>
+    <h1 class="lead-headline">El día que aprendí<br>que <em>las cuotas mienten</em><br>para quienes no saben leer</h1>
+    <p class="lead-deck">
+      Había un partido de fútbol esa noche. Las cuotas decían que el favorito era obvio. 
+      Ochenta mil personas apostaron al mismo lado. Solo cuatro de cada diez ganaron. 
+      El problema no era el resultado — el problema era que nadie había leído el mercado.
+    </p>
+    <div class="byline">Por <span>Redacción El Método Sport</span> · Juan Enterprises · Edición 2025</div>
+
+    <!-- INFOGRAPHIC ROW -->
+    <div class="info-row reveal">
+      <div class="info-cell">
+        <div class="info-num">3</div>
+        <div class="info-label">Deportes<br>en el sistema</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num">+12</div>
+        <div class="info-label">Tipos de<br>apuesta analizados</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num">5</div>
+        <div class="info-label">Pasos para<br>tomar decisiones</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num">$3</div>
+        <div class="info-label">Acceso al<br>canal privado</div>
+      </div>
+    </div>
+
+    <div class="rule-ornament" style="margin-top:2rem"><span>✦</span></div>
+
+    <!-- LEAD BODY -->
+    <div class="cols-3">
+      <div class="body-copy">
+        <p>Fueron las tres de la tarde cuando llegó el primero de los análisis. Un partido de la Premier League. Manchester City en casa contra un rival de mitad de tabla. La cuota del City a ganar: 1.28. Baja. Muy baja. Para el ojo no entrenado, aquello era dinero seguro. Para quien lleva meses estudiando el mercado, aquella cuota era una trampa perfectamente calibrada por las casas de apuestas.</p>
+        <p>Las casas de apuestas no fijan cuotas según lo que ellas creen que va a pasar. Las fijan según lo que el público va a apostar. Y cuando el público apuesta masivamente a un lado, la casa reduce esa cuota para proteger su margen. La cuota baja no significa que el resultado sea más probable — significa que hay demasiado dinero ahí.</p>
+      </div>
+      <div class="body-copy">
+        <p>Ese es el primer principio de El Método Sport: <strong>la cuota no es una predicción. Es un precio.</strong> Y como todo precio, puede estar sobrevaluado o subvaluado. Tu trabajo como analista es encontrar los mercados donde el precio no refleja la realidad del partido.</p>
+        <p>El Método enseña exactamente eso — no a adivinar resultados, sino a leer el mercado con criterio. A entender cuándo una cuota tiene valor y cuándo no. A gestionar el capital de manera que una racha de pérdidas no destruya lo construido en semanas de disciplina.</p>
+        <div class="pullquote">
+          <p>"Las cuotas son el mercado hablando. El método es aprender su idioma antes de que cierre la ventanilla."</p>
+          <cite>— Principio fundamental · El Método Sport</cite>
+        </div>
+      </div>
+      <div class="body-copy">
+        <p>En el canal privado de Juan Enterprises, esto se aplica en vivo. Cada semana, partidos de fútbol, sets de tenis y cuartos de baloncesto son diseccionados con la misma metodología: identificar el mercado, leer las cuotas de movimiento, evaluar el valor esperado, decidir con cabeza fría.</p>
+        <p>Este documento es la guía completa de ese sistema. Todo lo que necesitas para entender cómo analizar un partido, qué tipos de apuesta existen, cómo tomar decisiones basadas en datos y no en emociones, y cómo gestionar tu capital para que el sistema funcione a largo plazo. Léelo como leerías un manual de operaciones. Porque eso es exactamente lo que es.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TRES DEPORTES ══════════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">Los Tres Pilares</span>
+      <span class="section-num">Sección A</span>
+    </div>
+
+    <div class="sport-grid reveal">
+      <!-- FUTBOL -->
+      <div class="sport-col">
+        <span class="sport-icon">⚽</span>
+        <div class="sport-name">Fútbol</div>
+        <div class="sport-tagline">El deporte de los márgenes estrechos</div>
+        <div class="sport-rule"></div>
+        <div class="body-copy" style="font-size:.97rem">
+          <p>El fútbol es el mercado más líquido del mundo de las apuestas. Eso significa más información disponible, pero también cuotas más ajustadas y márgenes más pequeños para el apostador.</p>
+          <p><strong>Qué analizar:</strong> forma reciente (últimos 5 partidos), lesiones clave, motivación (campeón, descenso, sin nada en juego), estadísticas de goles esperados (xG), rendimiento de local y visitante, historial directo.</p>
+          <p><strong>Variables críticas:</strong> ¿El equipo tiene motivación real? ¿El portero titular juega? ¿La alineación está confirmada? En fútbol, una alineación sorpresa puede invalidar todo tu análisis.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Señal de valor</div>
+          <div class="formula-text">Cuota real > Cuota de mercado</div>
+          <div class="formula-sub">Si crees que la probabilidad real es 55% y la cuota implica 45%, hay valor. Si la cuota implica 65%, no hay valor aunque gane.</div>
+        </div>
+      </div>
+
+      <!-- TENIS -->
+      <div class="sport-col">
+        <span class="sport-icon">🎾</span>
+        <div class="sport-name">Tenis</div>
+        <div class="sport-tagline">El deporte de la estadística pura</div>
+        <div class="sport-rule"></div>
+        <div class="body-copy" style="font-size:.97rem">
+          <p>El tenis es el paraíso del analista metódico. Cada punto, juego y set está documentado. Existen bases de datos completas de rendimiento en cada superficie, contra cada tipo de rival.</p>
+          <p><strong>Qué analizar:</strong> rendimiento por superficie (duro, arcilla, hierba), efectividad de primer servicio, porcentaje de break points convertidos, historial ante rivales similares en ranking, fatiga de calendario.</p>
+          <p><strong>Variables críticas:</strong> ¿El jugador viene de cinco sets hace 48 horas? ¿Está lesionado pero jugando? ¿Juega de noche o de día? El tenis tiene una ventaja enorme — el mercado en vivo, set por set, a veces ofrece cuotas incoherentes con la realidad del partido.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Mercado clave</div>
+          <div class="formula-text">Total de sets + Ganador de set</div>
+          <div class="formula-sub">En partidos con favorito claro, el mercado de sets puede ofrecer más valor que el ganador directo porque refleja mal la profundidad del partido.</div>
+        </div>
+      </div>
+
+      <!-- BALONCESTO -->
+      <div class="sport-col">
+        <span class="sport-icon">🏀</span>
+        <div class="sport-name">Baloncesto</div>
+        <div class="sport-tagline">El deporte del spread y los puntos</div>
+        <div class="sport-rule"></div>
+        <div class="body-copy" style="font-size:.97rem">
+          <p>El baloncesto, especialmente la NBA, tiene el sistema de estadísticas más sofisticado de cualquier deporte. Hay números para absolutamente todo — y eso crea tanto oportunidades como trampas para el apostador amateur.</p>
+          <p><strong>Qué analizar:</strong> ritmo de partido (pace), eficiencia ofensiva/defensiva, rotaciones de jugadores, back-to-back games, rendimiento sin un jugador estrella, tendencias de cuartos (algunos equipos arrancan mal o cierran muy fuerte).</p>
+          <p><strong>Variables críticas:</strong> Los equipos de la NBA descansan a sus jugadores clave sin avisar. Un starter que no juega puede cambiar completamente el resultado. El mercado de totales (over/under) es donde más valor se puede encontrar con buen análisis de ritmo.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Mercado favorito</div>
+          <div class="formula-text">Handicap de puntos (spread)</div>
+          <div class="formula-sub">Más informativo que el ganador directo. Un equipo puede ganar pero no cubrir el spread. Analizar el spread separa al analista del apostador casual.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TIPOS DE APUESTA ══════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">El Diccionario del Apostador</span>
+      <span class="section-num">Sección B</span>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <div class="body-copy">
+          <p>Antes de analizar un partido, debes dominar el lenguaje del mercado. Cada tipo de apuesta tiene su propio comportamiento, su propio margen para la casa y sus propias oportunidades de valor. Usarlos a ciegas es el error más común del apostador sin método.</p>
+        </div>
+
+        <table class="bet-table">
+          <thead>
+            <tr>
+              <th>Tipo de Apuesta</th>
+              <th>Descripción</th>
+              <th>Deporte Principal</th>
+              <th>Nivel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1X2 — Resultado</strong></td>
+              <td>Gana local (1), empate (X), gana visitante (2). El mercado más básico.</td>
+              <td>Fútbol</td>
+              <td><span class="tag tag-green">Básico</span></td>
+            </tr>
+            <tr>
+              <td><strong>Doble Oportunidad</strong></td>
+              <td>Cubres dos de tres resultados. Cuota más baja, menor riesgo.</td>
+              <td>Fútbol</td>
+              <td><span class="tag tag-green">Básico</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ganador del Partido</strong></td>
+              <td>Sin empate. Básico en tenis y baloncesto.</td>
+              <td>Tenis · Básket</td>
+              <td><span class="tag tag-green">Básico</span></td>
+            </tr>
+            <tr>
+              <td><strong>Hándicap Asiático</strong></td>
+              <td>Da o quita goles/puntos virtuales a un equipo. Elimina el empate en fútbol. Mayor precisión que el 1X2.</td>
+              <td>Fútbol · Básket</td>
+              <td><span class="tag tag-gold">Intermedio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Spread (Punto de Ventaja)</strong></td>
+              <td>El favorito "sale perdiendo" N puntos. Aposrtas si cubre o no esa desventaja virtual.</td>
+              <td>Baloncesto</td>
+              <td><span class="tag tag-gold">Intermedio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Over / Under (Totales)</strong></td>
+              <td>Apuestas si el total de goles/puntos supera o no un número fijado. Independiente del ganador.</td>
+              <td>Fútbol · Básket · Tenis</td>
+              <td><span class="tag tag-gold">Intermedio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ambos Marcan (BTTS)</strong></td>
+              <td>¿Marcan los dos equipos? Sí o No. Alta varianza, requiere análisis defensivo/ofensivo.</td>
+              <td>Fútbol</td>
+              <td><span class="tag tag-gold">Intermedio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ganador de Set</strong></td>
+              <td>Quién gana el set 1, 2 o 3. Mercado con alta varianza pero cuotas más generosas.</td>
+              <td>Tenis</td>
+              <td><span class="tag tag-gold">Intermedio</span></td>
+            </tr>
+            <tr>
+              <td><strong>Resultado Exacto</strong></td>
+              <td>Marcador final preciso. Alta dificultad, alta recompensa. Solo cuando hay señal muy clara.</td>
+              <td>Fútbol</td>
+              <td><span class="tag tag-red">Avanzado</span></td>
+            </tr>
+            <tr>
+              <td><strong>Primer Goleador</strong></td>
+              <td>Quién marca primero. Requiere análisis de sistemas de juego, no solo de forma individual.</td>
+              <td>Fútbol</td>
+              <td><span class="tag tag-red">Avanzado</span></td>
+            </tr>
+            <tr>
+              <td><strong>Combinada (Parlay)</strong></td>
+              <td>Múltiples apuestas en un boleto. Cuotas multiplicadas. Riesgo acumulado — cada selección debe tener valor real.</td>
+              <td>Todos</td>
+              <td><span class="tag tag-red">Avanzado</span></td>
+            </tr>
+            <tr>
+              <td><strong>En Vivo (Live Betting)</strong></td>
+              <td>Apuestas durante el partido. El mercado comete errores en tiempo real — hay ventana de valor si tienes criterio y velocidad.</td>
+              <td>Todos</td>
+              <td><span class="tag tag-blue">En vivo</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warning-box">
+          <p><strong>Nota del editor:</strong> Las apuestas combinadas multiplican el riesgo, no solo la recompensa. Un parlay de 5 selecciones con 70% de acierto individual tiene solo un 17% de probabilidad de acertar todas. El Método enseña a usarlas solo cuando cada selección individual tiene valor real documentado.</p>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <div class="sidebar-box reveal">
+          <div class="sidebar-title">⚡ Glosario Rápido</div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Cuota decimal</strong>
+            Cuota 2.50 significa que por cada $1 apostado, recibes $2.50 si ganas (ganancia neta $1.50).
+          </div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Probabilidad implícita</strong>
+            Cuota 2.50 → 100/2.50 = 40%. La casa dice que tiene 40% de probabilidad. ¿Tú crees que es más?
+          </div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Valor esperado (EV)</strong>
+            EV = (Probabilidad real × Ganancia) − (Probabilidad de perder × Apuesta). Si es positivo, hay valor.
+          </div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Margen de la casa (vig)</strong>
+            Las cuotas siempre suman más de 100% de probabilidad implícita. Ese exceso es el margen. Típico: 5–8%.
+          </div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Línea de movimiento</strong>
+            Si una cuota baja de 2.00 a 1.72 en 6 horas, dinero inteligente entró. Es una señal. No siempre correcta, pero siempre informativa.
+          </div>
+          <div class="sidebar-item">
+            <span class="si-tag">Concepto</span>
+            <strong>Sharp vs Public</strong>
+            El dinero "sharp" (profesional) y el público mueven cuotas en direcciones distintas. Identificar quién movió la línea es una ventaja.
+          </div>
+        </div>
+
+        <div class="sidebar-box reveal" style="margin-top:1.5rem; border-top-color: var(--red);">
+          <div class="sidebar-title" style="color:var(--red)">🚫 Errores Fatales</div>
+          <div class="sidebar-item">Apostar para "recuperar" pérdidas anteriores (tilt).</div>
+          <div class="sidebar-item">Apostar en un deporte que no has analizado ese día.</div>
+          <div class="sidebar-item">Agregar selecciones a un parlay solo para subir la cuota.</div>
+          <div class="sidebar-item">Ignorar las noticias de alineaciones en las últimas 2 horas antes del partido.</div>
+          <div class="sidebar-item">Apostar un porcentaje alto del bankroll en una sola apuesta.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CÓMO TOMAR DECISIONES ══════════ -->
+<section class="section section-alt2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">El Protocolo de Decisión</span>
+      <span class="section-num">Sección C</span>
+    </div>
+
+    <div class="two-col reveal">
+      <div>
+        <div class="body-copy">
+          <p>Todo apostador amateur toma decisiones basado en una mezcla de intuición, información incompleta y, con frecuencia, la opinión de alguien en redes sociales. El Método reemplaza ese proceso caótico por un protocolo de cinco pasos que se ejecuta igual siempre — sin importar el deporte, la cuota o el momento emocional.</p>
+        </div>
+
+        <ol class="steps-list reveal">
+          <li>
+            <div class="step-body">
+              <div class="step-title">Identificar el partido y el mercado</div>
+              <div class="step-text">No todos los partidos del día tienen valor. Empieza por filtrar: ¿tiene suficiente información disponible? ¿El mercado es líquido? ¿Las casas compiten en cuotas aquí? Un partido de la Bundesliga de domingo tiene más datos que un amistoso de martes. Escoge el terreno en el que puedes analizar bien.</div>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <div class="step-title">Construir tu probabilidad propia</div>
+              <div class="step-text">Antes de mirar las cuotas del mercado, estima tú mismo la probabilidad del resultado. Usa forma reciente, estadísticas de temporada, motivación, condición física. Anota ese número. Por ejemplo: "Creo que hay un 60% de probabilidad de que el partido vaya Over 2.5 goles." Solo después de tener ese número, abre las cuotas.</div>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <div class="step-title">Comparar con la probabilidad implícita del mercado</div>
+              <div class="step-text">Convierte la cuota en probabilidad implícita (100 ÷ cuota). Si el mercado dice 50% y tú crees 60%, hay 10 puntos porcentuales de diferencia. Esa es tu ventaja potencial. Si el mercado dice 65% y tú crees 60%, no hay valor — el mercado ya "cobró" más de lo que crees que vale.</div>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <div class="step-title">Calcular el tamaño de la apuesta (gestión de capital)</div>
+              <div class="step-text">El Método usa la regla del 1–3% del bankroll total por apuesta. Si tu bankroll es $200, una apuesta típica es $2–$6. Nunca más del 5% en una apuesta, sin importar qué tan segura parezca. Una racha de 5 pérdidas seguidas (que ocurre más seguido de lo que crees) no debe destruir tu capital.</div>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <div class="step-title">Registrar, revisar, ajustar</div>
+              <div class="step-text">Cada apuesta va al registro: fecha, partido, mercado, cuota, monto, resultado, notas de análisis. Sin registro no hay aprendizaje. En El Método, el canal privado incluye las sesiones en vivo donde el proceso se documenta y discute en tiempo real. El apostador que no lleva registro es un apostador que no aprende.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="pullquote" style="border-top-color:var(--gold);margin-bottom:1.5rem">
+          <p>"El análisis no garantiza ganancias. Garantiza que tus decisiones tienen una lógica que puede mejorar con el tiempo. Eso es lo que separa el juego del método."</p>
+          <cite>— El Método Sport · Juan Enterprises</cite>
+        </div>
+
+        <div class="gold-box reveal">
+          <div class="gold-box-title">📐 Gestión de Capital — Reglas Básicas</div>
+          <ul class="gold-box-body">
+            <li><strong>Unidad base:</strong> 1–3% del bankroll total.</li>
+            <li><strong>Apuesta máxima:</strong> 5% del bankroll en cualquier evento.</li>
+            <li><strong>Regla de pausa:</strong> Si pierdes 10 unidades seguidas, para 48 horas. Revisión obligatoria.</li>
+            <li><strong>Reinversión:</strong> Si tu bankroll sube 20%, recalcula el tamaño de tus unidades al alza.</li>
+            <li><strong>No perseguir pérdidas:</strong> Una pérdida no aumenta la probabilidad de la siguiente apuesta.</li>
+            <li><strong>Registro diario:</strong> Sin excepción. Cada apuesta documentada.</li>
+          </ul>
+        </div>
+
+        <div class="formula-box reveal" style="margin-top:1.25rem">
+          <div class="formula-label">Fórmula de Valor Esperado</div>
+          <div class="formula-text">EV = (P × G) − (1 − P) × A</div>
+          <div class="formula-sub">
+            P = tu probabilidad estimada del evento<br>
+            G = ganancia si aciertas (cuota − 1) × apuesta<br>
+            A = monto apostado<br><br>
+            Si EV &gt; 0, la apuesta tiene valor matemático. Juega a largo plazo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EJEMPLOS REALES ══════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">Sala de Análisis — Ejemplos Comentados</span>
+      <span class="section-num">Sección D</span>
+    </div>
+
+    <div class="cols-3 reveal">
+
+      <!-- EJEMPLO 1 — FUTBOL -->
+      <div>
+        <div class="match-card">
+          <div class="match-label">⚽ Ejemplo · Fútbol · Premier League</div>
+          <div class="match-teams">Arsenal <span class="match-vs">vs</span> Wolves</div>
+          <div class="match-odds">
+            <div class="odd">Arsenal <span>1.45</span></div>
+            <div class="odd selected">Empate <span>4.40</span></div>
+            <div class="odd">Wolves <span>7.50</span></div>
+          </div>
+          <div class="match-verdict">Arsenal está en forma, pero este partido no tiene ningún significado para la tabla. Wolves viene motivado (lucha contra el descenso). Las últimas 3 veces que Arsenal jugó sin presión en casa, terminaron empatando o ganando sin goles.</div>
+        </div>
+        <div class="body-copy" style="font-size:.95rem">
+          <p><strong>Análisis:</strong> La cuota de 1.45 para Arsenal implica 69% de probabilidad. Sin embargo, en partidos sin motivación real de Arsenal, su historial de victorias cómodas baja a 45%. El mercado sobrevalúa al favorito.</p>
+          <p><strong>Mercado con valor:</strong> Empate (cuota 4.40 implica 22.7%). Si crees que la probabilidad real es 30%, hay valor positivo. <em>Over 1.5 goles puede ser otro mercado interesante considerando que Wolves necesita marcar.</em></p>
+        </div>
+      </div>
+
+      <!-- EJEMPLO 2 — TENIS -->
+      <div>
+        <div class="match-card">
+          <div class="match-label">🎾 Ejemplo · Tenis · ATP Arcilla</div>
+          <div class="match-teams">Rublev <span class="match-vs">vs</span> Zverev</div>
+          <div class="match-odds">
+            <div class="odd">Rublev <span>2.10</span></div>
+            <div class="odd selected">Zverev <span>1.72</span></div>
+          </div>
+          <div class="match-verdict">Zverev jugó ayer tres sets contra un jugador que le exigió. Rublev viene descansado de tres días. En arcilla, Rublev tiene 68% de victorias en los últimos 18 meses.</div>
+        </div>
+        <div class="body-copy" style="font-size:.95rem">
+          <p><strong>Análisis:</strong> El mercado no está reflejando la fatiga de Zverev correctamente. La cuota implica 58% de probabilidad para Zverev. Pero ajustando por el back-to-back y la superficie, la probabilidad real de Rublev puede estar cerca del 55%.</p>
+          <p><strong>Mercado con valor:</strong> Rublev a ganar (2.10 → 47.6% implícito vs. 55% estimado). <em>Además, el mercado de "Rublev gana primer set" puede tener valor superior si Zverev arranca forzado.</em></p>
+        </div>
+      </div>
+
+      <!-- EJEMPLO 3 — BALONCESTO -->
+      <div>
+        <div class="match-card">
+          <div class="match-label">🏀 Ejemplo · Baloncesto · NBA</div>
+          <div class="match-teams">Lakers <span class="match-vs">vs</span> Nuggets</div>
+          <div class="match-odds">
+            <div class="odd">Lakers −3.5 <span>1.91</span></div>
+            <div class="odd selected">Over 216.5 <span>1.88</span></div>
+            <div class="odd">Nuggets +3.5 <span>1.91</span></div>
+          </div>
+          <div class="match-verdict">Jokic juega. LeBron podría tener minutos limitados. Los últimos 4 partidos de Lakers en casa han promediado 228 puntos totales. Denver tiene la segunda mejor ofensiva de la conferencia.</div>
+        </div>
+        <div class="body-copy" style="font-size:.95rem">
+          <p><strong>Análisis:</strong> El total de 216.5 parece conservador dado el pace de ambos equipos. Los Lakers en casa promedian 118 puntos de producción, Denver 110. Sin defensas estelares presentes, el mercado de totales puede estar mal calibrado.</p>
+          <p><strong>Mercado con valor:</strong> Over 216.5 (1.88). Si el promedio reciente sugiere +220 en este tipo de matchup, la cuota es generosa. <em>Gestión: 2 unidades base, no más — los totales tienen varianza alta en un partido.</em></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ANÁLISIS EN VIVO ══════════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">La Ventana del Tiempo Real</span>
+      <span class="section-num">Sección E</span>
+    </div>
+
+    <div class="cols-2 reveal">
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.15">Las apuestas en vivo:<br><em style="color:var(--gold)">donde el mercado comete más errores</em></h2>
+        <div class="body-copy">
+          <p>Las apuestas en vivo son el mercado más ineficiente de todos. Durante un partido, las cuotas se actualizan en segundos, a veces con algoritmos que reaccionan al score pero no a la calidad real del juego. Ese desfase entre score y mérito es donde existe la mayor oportunidad.</p>
+          <p>Un ejemplo clásico en fútbol: un equipo superior va perdiendo 0–1 a los 20 minutos por un gol de contragolpe. Su cuota de victoria sube de 1.45 a 2.80. ¿Cambió realmente la probabilidad tanto? El análisis dice que no. Si el xG (goles esperados) del equipo superior sigue dominando, esa cuota de 2.80 tiene valor.</p>
+          <p>En tenis, si un favorito pierde el primer set por 3–6 pero dominó en estadísticas de servicio y el rival cometió errores no forzados, su cuota a ganar el partido sube artificialmente. El algoritmo de la casa ve el marcador — tú ves el partido.</p>
+        </div>
+      </div>
+      <div>
+        <div class="body-copy">
+          <p>En baloncesto, los swings de cuarta parte son especialmente erráticos. Un equipo que va perdiendo por 12 puntos a 5 minutos del final tiene cuotas de victoria exageradas en algunas casas, porque el algoritmo sobre-pondera el marcador actual sin considerar el ritmo de recuperación histórica del equipo.</p>
+          <p><strong>Reglas del live betting en El Método:</strong></p>
+        </div>
+        <div class="gold-box">
+          <div class="gold-box-title">📺 Protocolo de Apuestas en Vivo</div>
+          <ul class="gold-box-body">
+            <li>Solo apostar en vivo si viste el arranque del partido. Sin contexto no hay ventaja.</li>
+            <li>Esperar mínimo 10 minutos (fútbol) o 1 cuarto (básket) para que el ritmo real emerja.</li>
+            <li>Comparar las cuotas en vivo de dos o más casas simultáneamente — el desfase entre ellas es señal.</li>
+            <li>En tenis, después de un break temprano la cuota del que va perdiendo suele ser la más valiosa del partido.</li>
+            <li>Unidades más pequeñas en vivo: mayor velocidad, menor certeza → menor tamaño de apuesta.</li>
+          </ul>
+        </div>
+        <div class="rule-ornament"><span>✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PSICOLOGÍA ══════════ -->
+<section class="section section-alt2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">El Factor Invisible</span>
+      <span class="section-num">Sección F</span>
+    </div>
+
+    <div class="cols-3 reveal">
+      <div class="body-copy">
+        <p>Todo el análisis del mundo falla si no controlas lo que pasa entre la apuesta y el resultado. La psicología del apostador es el componente que más sistemas ignoran y el que más carreras destruye.</p>
+        <p>El tilt — ese estado en el que tomas decisiones impulsivas para recuperar pérdidas — no es un problema de conocimiento. Es un problema de protocolo. El Método tiene una regla simple: <strong>si perdiste más de 3 unidades en un día, el día terminó.</strong></p>
+      </div>
+      <div class="body-copy">
+        <p>El sesgo de confirmación es igualmente peligroso. Cuando llevas una selección en mente, empiezas a buscar datos que la confirmen y a ignorar los que la contradicen. Por eso el protocolo de análisis debe completarse siempre <em>antes</em> de tener una inclinación emocional por un resultado.</p>
+        <p>El Método enseña a separar la apuesta del equipo favorito. <strong>Puedes amar al Barça y apostar contra el Barça si el análisis lo dice.</strong> Si no puedes hacer eso, ese partido no es para ti ese día.</p>
+      </div>
+      <div class="body-copy">
+        <p>La soberbia post-racha es la otra trampa. Después de 5 aciertos seguidos, muchos apostadores suben sus unidades dramáticamente. Esa es exactamente la combinación incorrecta — las racha buenas y malas son estadísticamente normales, pero la soberbia hace que la mala racha siguiente llegue con apuestas grandes.</p>
+        <div class="pullquote" style="margin-top:1rem">
+          <p>"El peor enemigo de un análisis sólido no es el resultado — es la emoción antes del resultado."</p>
+          <cite>— El Método Sport</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RECAP VISUAL ══════════ -->
+<section class="section">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="section-label">Resumen del Sistema</span>
+      <span class="section-num">Sección G</span>
+    </div>
+
+    <div class="info-row" style="border:1px solid rgba(212,175,55,.15); margin-bottom:2rem">
+      <div class="info-cell">
+        <div class="info-num" style="color:var(--red)">1er</div>
+        <div class="info-label">Paso: Filtrar<br>el partido</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num" style="color:var(--gold)">2do</div>
+        <div class="info-label">Paso: Tu<br>probabilidad</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num" style="color:var(--red)">3er</div>
+        <div class="info-label">Paso: Comparar<br>con el mercado</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-num" style="color:var(--gold)">4to</div>
+        <div class="info-label">Paso: Tamaño<br>de la apuesta</div>
+      </div>
+    </div>
+
+    <div class="cols-2">
+      <div class="formula-box">
+        <div class="formula-label">Lo que El Método No Es</div>
+        <div class="formula-text">No es un sistema de picks gratis. No es una señal de Telegram que te diga "apuesta esto". No es magia.</div>
+        <div class="formula-sub">Es un protocolo de análisis que tú aplicas. Los resultados dependen de tu disciplina al seguirlo, no de suerte externa.</div>
+      </div>
+      <div class="formula-box" style="border-left-color:var(--gold);background:rgba(212,175,55,.06);border-color:rgba(212,175,55,.3)">
+        <div class="formula-label" style="color:var(--gold)">Lo que El Método Sí Es</div>
+        <div class="formula-text" style="color:var(--gold-l)">Un sistema operativo para tomar decisiones con criterio, gestionar capital y mejorar con cada análisis documentado.</div>
+        <div class="formula-sub">El único sistema que mejora a medida que el apostador mejora — porque está construido sobre aprendizaje, no sobre aleatoriedad.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="divider">✦ ✦ ✦</div>
+    <div class="cta-kicker" style="margin-top:1.5rem">El siguiente paso · Canal Privado</div>
+    <h2 class="cta-headline">
+      Todo esto lo aplicamos<br><em>en vivo. Cada semana.</em>
+    </h2>
+    <p class="cta-body">
+      No hay teoría que reemplace ver el proceso en tiempo real. En el canal privado de Juan Enterprises, los partidos se analizan en sesiones en vivo — cuotas, movimientos de línea, decisión de apuesta, gestión de capital. Tú observas, preguntas y aprendes haciendo.
+    </p>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1rem">
+      <a href="https://t.me/+G7tfqp9JVfBhZjA5" class="btn-cta-main">
+        ✦ Entrar al Canal Privado Gratis
+      </a>
+      <a href="https://t.me/+G7tfqp9JVfBhZjA5" class="btn-cta-secondary">
+        📲 Ver sesión de análisis gratuita en Telegram
+      </a>
+    </div>
+
+    <div class="rule-ornament" style="margin:2.5rem auto;max-width:400px"><span>✦</span></div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:680px;margin:0 auto 2rem;text-align:left">
+      <div style="padding:1.25rem;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.12)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.4rem">✓ Canal Privado</div>
+        <div style="font-family:'Crimson Text',serif;font-size:.92rem;color:var(--ink3)">Acceso completo al canal con análisis diarios y sesiones en vivo.</div>
+      </div>
+      <div style="padding:1.25rem;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.12)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.4rem">✓ El Método</div>
+        <div style="font-family:'Crimson Text',serif;font-size:.92rem;color:var(--ink3)">El sistema completo de análisis de cuotas y gestión de capital documentado.</div>
+      </div>
+      <div style="padding:1.25rem;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.12)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.4rem">✓ Comunidad</div>
+        <div style="font-family:'Crimson Text',serif;font-size:.92rem;color:var(--ink3)">+24.000 miembros aplicando el mismo sistema con criterio y disciplina.</div>
+      </div>
+    </div>
+
+    <div class="cta-footnote">
+      Acceso <span> gratis </span> · Sin renovación forzada · Sin compromiso largo plazo
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="footer-name">Juan Enterprises</div>
+  <div class="footer-text">El Método Sport · Análisis de Cuotas · Edición 2025</div>
+  <div style="margin-top:.75rem;font-family:'DM Sans',sans-serif;font-size:.55rem;color:var(--ink3);max-width:600px;margin-left:auto;margin-right:auto;letter-spacing:.04em;line-height:1.7;margin-top:.75rem">
+    Las apuestas deportivas implican riesgo de pérdida. El Método Sport es un sistema educativo de análisis — no garantiza resultados. Apuesta siempre dentro de tus posibilidades y de manera responsable. +18.
+  </div>
+</footer>
+
+<!-- ══════════ TELEGRAM FLOAT ══════════ -->
+<a href="https://t.me/+G7tfqp9JVfBhZjA5" class="tg-float" target="_blank" rel="noopener">
+  <div class="tg-ping"></div>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+  </svg>
+  <div class="tg-float-text">
+    Unirse al Canal
+    <small>Canal privado · $3</small>
+  </div>
+</a>
+
+<script>
+// ── SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ── STAGGER children reveal
+document.querySelectorAll('.steps-list li, .info-cell, .sidebar-item').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.07) + 's';
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
